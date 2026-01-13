@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yoldaş | Kurumsal Yönetim & Operasyon</title>
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=fallback">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.11.5/css/dataTables.bootstrap4.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      background-color: #f4f6f9;
+    }
+
+    .main-sidebar {
+      background-color: #1a2226 !important;
+    }
+
+    .card {
+      border: none;
+      box-shadow: 0 0.1rem 0.5rem rgba(0, 0, 0, 0.05);
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-header {
+      background-color: #fff;
+      border-bottom: 1px solid #f1f1f1;
+      padding: 1rem 1.25rem;
+    }
+
+    .status-badge {
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.7rem;
+      padding: 4px 8px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    #live-map {
+      height: 600px;
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid #e9ecef;
+    }
+
+    /* Chat UI */
+    .chat-list {
+      height: 500px;
+      overflow-y: auto;
+      background: #fff;
+    }
+
+    .chat-item {
+      padding: 15px;
+      border-bottom: 1px solid #f8f9fa;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .chat-item:hover {
+      background: #f8f9fa;
+    }
+
+    .chat-item.active {
+      background: #e7f3ff;
+      border-left: 4px solid #007bff;
+    }
+
+    .chat-window {
+      height: 500px;
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+    }
+
+    .chat-messages {
+      flex-grow: 1;
+      overflow-y: auto;
+      padding: 20px;
+      background: #f1f3f5;
+    }
+
+    .msg-bubble {
+      margin-bottom: 15px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .msg-received {
+      align-items: flex-start;
+    }
+
+    .msg-sent {
+      align-items: flex-end;
+    }
+
+    .msg-content {
+      padding: 10px 15px;
+      border-radius: 18px;
+      max-width: 75%;
+      font-size: 0.9rem;
+      position: relative;
+    }
+
+    .msg-received .msg-content {
+      background: #fff;
+      color: #333;
+      border: 1px solid #e0e0e0;
+    }
+
+    .msg-sent .msg-content {
+      background: #007bff;
+      color: #fff;
+    }
+
+    .nav-link p {
+      font-weight: 500;
+    }
+
+    .bg-gradient-primary {
+      background: linear-gradient(135deg, #007bff, #0056b3);
+    }
+
+    .analytics-num {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #2c3e50;
+    }
+
+    canvas {
+      max-width: 100%;
+    }
+  </style>
+</head>
+
+<body class="hold-transition sidebar-mini layout-fixed">
+  <div class="wrapper">
+
+    <!-- Navbar -->
+    <nav class="main-header navbar navbar-expand navbar-white navbar-light border-bottom-0 shadow-sm">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" data-widget="pushmenu" href="#" role="button"><i
+              class="fas fa-bars"></i></a></li>
+        <li class="nav-item"><span class="nav-link text-dark font-weight-bold ml-2">İşlem Merkezi</span></li>
+      </ul>
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item mr-3">
+          <span class="badge badge-success mt-2 px-3 py-2"><i class="fas fa-signal"></i> CANLI</span>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Sidebar -->
+    <aside class="main-sidebar sidebar-dark-primary elevation-4">
+      <a href="#" class="brand-link text-center border-0 py-4">
+        <span class="brand-text font-weight-bold">YOLDAŞ <span class="text-primary">Kurumsal</span></span>
+      </a>
+      <div class="sidebar">
+        <nav class="mt-4">
+          <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu">
+            <li class="nav-item">
+              <a href="#" class="nav-link active" data-toggle="pill" data-target="#live-tracking-tab">
+                <i class="nav-icon fas fa-location-arrow"></i>
+                <p>Canlı Operasyon</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#" class="nav-link" data-toggle="pill" data-target="#support-tab">
+                <i class="nav-icon fas fa-comments"></i>
+                <p>Müşteri Destek</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#" class="nav-link" data-toggle="pill" data-target="#analytics-tab">
+                <i class="nav-icon fas fa-chart-bar"></i>
+                <p>Gelişmiş Analiz</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#" class="nav-link" data-toggle="pill" data-target="#users-tab">
+                <i class="nav-icon fas fa-user-shield"></i>
+                <p>Filo Onayları</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#" class="nav-link" data-toggle="pill" data-target="#rides-tab">
+                <i class="nav-icon fas fa-history"></i>
+                <p>Sürüş Geçmişi</p>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="content-wrapper">
+      <div class="content-header pb-1">
+        <div class="container-fluid">
+          <h1 class="m-0 text-dark font-weight-bold mb-3" id="page-title">Canlı Operasyon</h1>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="container-fluid">
+          <div class="tab-content">
+
+            <!-- Canlı Operasyon -->
+            <div class="tab-pane fade show active" id="live-tracking-tab">
+              <div class="row">
+                <div class="col-md-9">
+                  <div class="card p-0 overflow-hidden shadow">
+                    <div id="live-map"></div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="info-box shadow-sm mb-3">
+                    <span class="info-box-icon bg-primary"><i class="fas fa-car"></i></span>
+                    <div class="info-box-content">
+                      <span class="info-box-text text-muted">Aktif Şoförler</span>
+                      <span class="info-box-number h4 font-weight-bold" id="live-driver-count">0</span>
+                    </div>
+                  </div>
+                  <div class="info-box shadow-sm mb-3">
+                    <span class="info-box-icon bg-success"><i class="fas fa-route"></i></span>
+                    <div class="info-box-content">
+                      <span class="info-box-text text-muted">Aktif Yolculuklar</span>
+                      <span class="info-box-number h4 font-weight-bold" id="live-ride-count">0</span>
+                    </div>
+                  </div>
+                  <div class="card shadow-sm" style="height: 410px;">
+                    <div class="card-header border-0 font-weight-bold">Sinyal Günlüğü</div>
+                    <div class="card-body p-0 overflow-auto">
+                      <ul class="list-group list-group-flush" id="event-log">
+                        <li class="list-group-item text-muted small py-3 text-center border-0">Bağlantı bekleniyor...
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Müşteri Destek -->
+            <div class="tab-pane fade" id="support-tab">
+              <div class="row">
+                <div class="col-md-4">
+                  <div class="card shadow-sm h-100">
+                    <div class="card-header font-weight-bold border-bottom">Aktif Talepler</div>
+                    <div class="card-body p-0 chat-list" id="chat-user-list">
+                      <div class="p-4 text-center text-muted small">Henüz mesaj yok.</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-8">
+                  <div class="card shadow-sm chat-window">
+                    <div class="card-header bg-white font-weight-bold" id="current-chat-title">Mesajlaşma Ekranı</div>
+                    <div class="chat-messages" id="chat-messages-box">
+                      <div class="h-100 d-flex align-items-center justify-content-center text-muted">Soldan bir görüşme
+                        seçin.</div>
+                    </div>
+                    <div class="card-footer bg-white border-top p-3">
+                      <form id="chat-form">
+                        <div class="input-group">
+                          <input type="text" id="chat-input" class="form-control" placeholder="Cevap yazın..." disabled>
+                          <div class="input-group-append">
+                            <button type="submit" class="btn btn-primary" id="chat-send-btn" disabled><i
+                                class="fas fa-paper-plane mr-2"></i>Gönder</button>
+                          </div>
+                        </div>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Analiz -->
+            <div class="tab-pane fade" id="analytics-tab">
+              <div class="row">
+                <div class="col-md-3">
+                  <div class="card text-center p-4">
+                    <p class="text-muted small mb-1 text-uppercase font-weight-bold">Günlük Ciro</p>
+                    <div class="analytics-num" id="ana-revenue">₺0.00</div>
+                  </div>
+                  <div class="card text-center p-4">
+                    <p class="text-muted small mb-1 text-uppercase font-weight-bold">Tamamlanan</p>
+                    <div class="analytics-num" id="ana-rides">0</div>
+                  </div>
+                  <div class="card text-center p-4">
+                    <p class="text-muted small mb-1 text-uppercase font-weight-bold">Büyüme Oranı</p>
+                    <div class="analytics-num text-success">+18%</div>
+                  </div>
+                </div>
+                <div class="col-md-9">
+                  <div class="card p-4">
+                    <p class="font-weight-bold mb-4 h5">Yolculuk Dağılım Grafiği (Saatlik)</p>
+                    <div id="chart-container">
+                      <canvas id="ridesChart"></canvas>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Filo Onayları -->
+            <div class="tab-pane fade" id="users-tab">
+              <div class="card p-3 shadow-sm">
+                <table id="users-table" class="table table-hover w-100">
+                  <thead>
+                    <tr>
+                      <th>Sürücü</th>
+                      <th>İletişim</th>
+                      <th>Plaka No</th>
+                      <th>Belge Durumu</th>
+                      <th>Kayıt Durumu</th>
+                      <th>Aksiyon</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Sürüş Geçmişi -->
+            <div class="tab-pane fade" id="rides-tab">
+              <div class="card p-3 shadow-sm">
+                <table id="rides-table" class="table table-hover w-100">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Başlangıç</th>
+                      <th>Varış</th>
+                      <th>Ücret (Tahmin)</th>
+                      <th>Durum</th>
+                      <th>Tarih</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="main-footer bg-white border-0 text-muted text-xs">
+      <div class="float-right d-none d-sm-inline">Professional Platform v3.0</div>
+      <strong>Telif Hakkı &copy; 2026 Yoldaş Mobilite Sistemleri</strong>
+    </footer>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.6.1/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/1.11.5/js/dataTables.bootstrap4.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+  <script src="https://cdn.socket.io/4.4.1/socket.io.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
+  <script src="admin.js"></script>
+</body>
+
+</html>

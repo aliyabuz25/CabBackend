@@ -1,0 +1,24 @@
+{
+  "name": "yoldas-uifigma",
+  "version": "1.0.0",
+  "description": "Express backend for driver and passenger authentication with JSON persistence",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "chart.js": "^4.5.1",
+    "compression": "^1.8.1",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "helmet": "^8.1.0",
+    "lodash": "^4.17.21",
+    "morgan": "^1.10.1",
+    "socket.io": "^4.8.3",
+    "socket.io-client": "^4.8.3"
+  }
+}

@@ -1,0 +1,51 @@
+[
+    {
+        "id": "ride-101",
+        "passengerId": "p-1",
+        "fromName": "Kadıköy İskele",
+        "toName": "Moda Sahil",
+        "status": "completed",
+        "estimatedPrice": "42.50",
+        "createdAt": "2026-01-13T08:30:00.000Z",
+        "completedAt": "2026-01-13T08:45:00.000Z"
+    },
+    {
+        "id": "ride-102",
+        "passengerId": "p-2",
+        "fromName": "Beşiktaş Meydan",
+        "toName": "Etiler",
+        "status": "completed",
+        "estimatedPrice": "85.00",
+        "createdAt": "2026-01-13T10:15:00.000Z",
+        "completedAt": "2026-01-13T10:40:00.000Z"
+    },
+    {
+        "id": "ride-103",
+        "passengerId": "p-3",
+        "fromName": "Sabiha Gökçen Havalimanı",
+        "toName": "Pendik",
+        "status": "completed",
+        "estimatedPrice": "120.00",
+        "createdAt": "2026-01-13T14:00:00.000Z",
+        "completedAt": "2026-01-13T14:30:00.000Z"
+    },
+    {
+        "id": "ride-104",
+        "passengerId": "p-4",
+        "fromName": "Ataşehir",
+        "toName": "Ümraniye",
+        "status": "completed",
+        "estimatedPrice": "65.50",
+        "createdAt": "2026-01-13T18:45:00.000Z",
+        "completedAt": "2026-01-13T19:05:00.000Z"
+    },
+    {
+        "id": "ride-105",
+        "passengerId": "p-5",
+        "fromName": "Şişli",
+        "toName": "Zeytinburnu",
+        "status": "cancelled",
+        "estimatedPrice": "95.00",
+        "createdAt": "2026-01-13T20:00:00.000Z"
+    }
+]

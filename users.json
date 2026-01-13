@@ -1,0 +1,75 @@
+[
+  {
+    "id": "c19e72ff-6256-411d-84ce-8f5e9b409d03",
+    "role": "passenger",
+    "firstName": "Ali",
+    "lastName": "Yılmaz",
+    "gsm": "5551234567",
+    "email": "ali@example.com",
+    "password": "password123",
+    "approved": true,
+    "createdAt": "2026-01-13T19:16:41.878Z"
+  },
+  {
+    "id": "ba3a262d-ff8f-4116-940b-c36973d0f298",
+    "role": "driver",
+    "firstName": "Mehmet",
+    "lastName": "Kaya",
+    "plate": "34ABC123",
+    "registryNumber": "REG123456",
+    "gsm": "5559876543",
+    "password": "driverpassword",
+    "documents": [
+      "license.jpg",
+      "insurance.jpg"
+    ],
+    "approved": true,
+    "createdAt": "2026-01-13T19:16:41.891Z"
+  },
+  {
+    "id": "da9ffc48-1277-46a4-915f-54f2a426ef33",
+    "role": "driver",
+    "firstName": "Ahmet",
+    "lastName": "Demir",
+    "gsm": "5550001122",
+    "password": "ahmetpassword",
+    "approved": true,
+    "createdAt": "2026-01-13T19:41:51.268Z",
+    "plate": "34ZXY99",
+    "registryNumber": "REG999",
+    "documents": [
+      "license_ahmet.jpg"
+    ]
+  },
+  {
+    "id": "52088299-c9f4-40c3-82c1-97049d351f27",
+    "role": "driver",
+    "firstName": "Can",
+    "lastName": "Özkan",
+    "gsm": "5556667788",
+    "password": "canpassword",
+    "approved": true,
+    "createdAt": "2026-01-13T19:42:59.316Z",
+    "plate": "34 CAN 01",
+    "registryNumber": "REG-CAN-001",
+    "documents": [
+      "driver_license.pdf",
+      "vehicle_insurance.pdf"
+    ]
+  },
+  {
+    "id": "49bc34cb-2dae-403c-8467-532b9939bbff",
+    "role": "driver",
+    "firstName": "Murat",
+    "lastName": "Aksoy",
+    "gsm": "5553334455",
+    "password": "muratpassword",
+    "approved": true,
+    "createdAt": "2026-01-13T19:44:14.391Z",
+    "plate": "34 MRT 34",
+    "registryNumber": "REG-MRT-101",
+    "documents": [
+      "license.png"
+    ]
+  }
+]
